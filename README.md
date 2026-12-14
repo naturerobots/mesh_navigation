@@ -1,5 +1,6 @@
-[![Jazzy CI](https://github.com/naturerobots/mesh_navigation/actions/workflows/jazzy.yaml/badge.svg)](https://github.com/naturerobots/mesh_navigation/actions/workflows/jazzy.yaml)
 [![Humble CI](https://github.com/naturerobots/mesh_navigation/actions/workflows/humble.yaml/badge.svg)](https://github.com/naturerobots/mesh_navigation/actions/workflows/humble.yaml)
+[![Jazzy CI](https://github.com/naturerobots/mesh_navigation/actions/workflows/jazzy.yaml/badge.svg)](https://github.com/naturerobots/mesh_navigation/actions/workflows/jazzy.yaml)
+[![Lyrical CI](https://github.com/naturerobots/mesh_navigation/actions/workflows/lyrical.yaml/badge.svg)](https://github.com/naturerobots/mesh_navigation/actions/workflows/lyrical.yaml)
 
 <div align="center" min-width=519px>
   <img src="docs/images/mesh_navigation_logo.png" alt="Mesh Navigation" height=150 />  
