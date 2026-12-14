@@ -13,11 +13,16 @@
     <author email="alexander.mock@naturerobots.com">Alexander Mock</author>
     <author email="jubraun@uos.de">Justus Braun</author>
 
+    <buildtool_depend>ament_cmake_ros</buildtool_depend>
+
     <depend>rclcpp</depend>
     <depend>mbf_mesh_core</depend>
     <depend>mbf_utility</depend>
     <depend>mbf_msgs</depend>
     <depend>mesh_map</depend>
+    <depend>nav_msgs</depend>
+    <depend>pluginlib</depend>
+    <depend>lvr2</depend>
 
     <export>
         <build_type>ament_cmake</build_type>
