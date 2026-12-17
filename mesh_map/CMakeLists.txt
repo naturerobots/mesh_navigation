@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.5)
+cmake_minimum_required(VERSION 3.16)
 project(mesh_map)
 
 # DEFAULT RELEASE
@@ -12,6 +12,7 @@ find_package(ament_cmake_ros REQUIRED)
 # ROS Deps
 set(dependencies
   geometry_msgs
+  mesh_msgs
   mesh_msgs_conversions
   pluginlib
   rclcpp
@@ -19,6 +20,7 @@ set(dependencies
   tf2_geometry_msgs
   tf2_ros
   visualization_msgs
+  std_msgs
   std_srvs
 )
 foreach(dep IN LISTS dependencies)
@@ -27,12 +29,9 @@ endforeach()
 
 find_package(lvr2 REQUIRED)
 find_package(assimp REQUIRED)
-find_package(MPI)
-find_package(PkgConfig REQUIRED)
+# header-only parts of Boost (graph, optional, uuid)
+find_package(Boost CONFIG REQUIRED)
 
-include_directories(
-  include
-)
 
 add_library(${PROJECT_NAME}
   src/abstract_layer.cpp
@@ -43,17 +42,24 @@ add_library(${PROJECT_NAME}
 )
 target_include_directories(${PROJECT_NAME} PUBLIC
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
-  $<INSTALL_INTERFACE:include>
-  ${ASSIMP_INCLUDE_DIRS})
-ament_target_dependencies(${PROJECT_NAME} ${dependencies})
-target_link_libraries(${PROJECT_NAME} 
-    lvr2::lvr2
-    ${ASSIMP_LIBRARIES}
+  $<INSTALL_INTERFACE:include>)
+target_link_libraries(${PROJECT_NAME} PUBLIC
+  lvr2::lvr2
+  assimp::assimp
+  Boost::headers
+  ${geometry_msgs_TARGETS}
+  ${mesh_msgs_TARGETS}
+  ${mesh_msgs_conversions_TARGETS}
+  ${pluginlib_TARGETS}
+  ${rclcpp_TARGETS}
+  ${tf2_TARGETS}
+  ${tf2_geometry_msgs_TARGETS}
+  ${tf2_ros_TARGETS}
+  ${visualization_msgs_TARGETS}
+  ${std_msgs_TARGETS}
+  ${std_srvs_TARGETS}
 )
-# target_compile_definitions(${PROJECT_NAME}
-#   PUBLIC
-#   ${LVR2_DEFINITIONS}
-# )
+add_library(${PROJECT_NAME}::${PROJECT_NAME} ALIAS ${PROJECT_NAME})
 
 install(DIRECTORY include/
   DESTINATION include
@@ -73,8 +79,7 @@ if(BUILD_TESTING)
   add_library(${PROJECT_NAME}_test_layer_plugin
     test/layer_plugin.cpp
   )
-  ament_target_dependencies(${PROJECT_NAME}_test_layer_plugin pluginlib)
-  target_link_libraries(${PROJECT_NAME}_test_layer_plugin mesh_map)
+  target_link_libraries(${PROJECT_NAME}_test_layer_plugin PUBLIC ${PROJECT_NAME} ${pluginlib_TARGETS})
   pluginlib_export_plugin_description_file(mesh_map test/layer_plugin.xml)
   install(TARGETS 
     ${PROJECT_NAME}_test_layer_plugin
@@ -84,8 +89,9 @@ if(BUILD_TESTING)
   )
 
   # add gtest tests
-  find_package(ament_cmake_gtest REQUIRED)
-  ament_add_gtest(${PROJECT_NAME}_mesh_map_test test/mesh_map_test.cpp)
+  # The test creates ROS nodes: run it in its own ROS_DOMAIN_ID so that parallel
+  # test processes can't see each other's topics.
+  ament_add_ros_isolated_gtest(${PROJECT_NAME}_mesh_map_test test/mesh_map_test.cpp)
   target_include_directories(${PROJECT_NAME}_mesh_map_test PUBLIC
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
     $<INSTALL_INTERFACE:include>
@@ -94,6 +100,6 @@ if(BUILD_TESTING)
 endif()
 
 ament_export_include_directories(include)
-ament_export_libraries(${PROJECT_NAME})
-ament_export_dependencies(${dependencies})
+ament_export_targets(export_${PROJECT_NAME} HAS_LIBRARY_TARGET)
+ament_export_dependencies(${dependencies} lvr2 assimp Boost)
 ament_package()

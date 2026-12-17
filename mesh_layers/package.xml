@@ -13,8 +13,15 @@
     <author email="alexander.mock@naturerobots.com">Alexander Mock</author>
     <author email="jubraun@uos.de">Justus Braun</author>
 
+    <buildtool_depend>ament_cmake_ros</buildtool_depend>
+
     <depend>mesh_map</depend>
     <depend>lvr2</depend>
+    <depend>pluginlib</depend>
+    <depend>rclcpp</depend>
+    <depend>sensor_msgs</depend>
+
+    <test_depend>ament_cmake_gtest</test_depend>
 
     <export>
         <build_type>ament_cmake</build_type>
