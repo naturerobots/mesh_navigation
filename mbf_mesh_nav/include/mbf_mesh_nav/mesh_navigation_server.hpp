@@ -35,18 +35,18 @@
  *
  */
 
-#ifndef MBF_MESH_NAV__MESH_NAVIGATION_SERVER_H
-#define MBF_MESH_NAV__MESH_NAVIGATION_SERVER_H
+#ifndef MBF_MESH_NAV__MESH_NAVIGATION_SERVER_HPP
+#define MBF_MESH_NAV__MESH_NAVIGATION_SERVER_HPP
 
 #include <mutex>
 
 
 #include <mbf_abstract_nav/abstract_navigation_server.hpp>
-#include "mesh_plugin_factory_set.h"
+#include "mesh_plugin_factory_set.hpp"
 
-#include "mesh_controller_execution.h"
-#include "mesh_planner_execution.h"
-#include "mesh_recovery_execution.h"
+#include "mesh_controller_execution.hpp"
+#include "mesh_planner_execution.hpp"
+#include "mesh_recovery_execution.hpp"
 
 #include <mbf_msgs/srv/check_path.hpp>
 #include <mbf_msgs/srv/check_pose.hpp>
@@ -165,4 +165,4 @@ private:
 
 } /* namespace mbf_mesh_nav */
 
-#endif /* MBF_MESH_NAV__MESH_NAVIGATION_SERVER_H */
+#endif /* MBF_MESH_NAV__MESH_NAVIGATION_SERVER_HPP */

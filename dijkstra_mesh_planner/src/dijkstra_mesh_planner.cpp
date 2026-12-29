@@ -36,10 +36,10 @@
  */
 
 #include <chrono>
-#include <dijkstra_mesh_planner/dijkstra_mesh_planner.h>
+#include <dijkstra_mesh_planner/dijkstra_mesh_planner.hpp>
 #include <lvr2/util/Meap.hpp>
 #include <mbf_msgs/action/get_path.hpp>
-#include <mesh_map/util.h>
+#include <mesh_map/util.hpp>
 #include <pluginlib/class_list_macros.hpp>
 #include <rclcpp/logging.hpp>
 

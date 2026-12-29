@@ -34,63 +34,63 @@
  *
  */
 
-#ifndef MBF_MESH_CORE__MESH_PLANNER_H
-#define MBF_MESH_CORE__MESH_PLANNER_H
+#ifndef MBF_MESH_CORE__ABSTRACT_RECOVERY_HPP
+#define MBF_MESH_CORE__ABSTRACT_RECOVERY_HPP
 
 #include <string>
 #include <memory>
-#include <vector>
 
-#include <geometry_msgs/msg/pose_stamped.hpp>
-#include <mbf_abstract_core/abstract_planner.hpp>
-#include <mesh_map/mesh_map.h>
+#include <mbf_abstract_core/abstract_recovery.hpp>
+#include <mesh_map/mesh_map.hpp>
 
 namespace mbf_mesh_core
 {
-class MeshPlanner : public mbf_abstract_core::AbstractPlanner
+/**
+ * @class MeshRecovery
+ * @brief Provides an interface for recovery behaviors used in navigation.
+ * All recovery behaviors written as plugins for the navigation stack must
+ * adhere to this interface.
+ */
+class MeshRecovery : public mbf_abstract_core::AbstractRecovery
 {
 public:
-  typedef std::shared_ptr<mbf_mesh_core::MeshPlanner> Ptr;
+  typedef std::shared_ptr<::mbf_mesh_core::MeshRecovery> Ptr;
 
   /**
-   * @brief Destructor
+   * @brief Runs the AbstractRecovery
+   * @param message The recovery behavior could set, the message should
+   * correspond to the return value
+   * @return An outcome which will be hand over to the action result.
    */
-  virtual ~MeshPlanner() {};
+  virtual uint32_t runBehavior(std::string& message) = 0;
+
+  MeshRecovery() {};
 
   /**
-   * @brief Given a goal pose in the world, compute a plan
-   * @param start The start pose
-   * @param goal The goal pose
-   * @param tolerance If the goal is obstructed, how many meters the planner can
-   * relax the constraint in x and y before failing
-   * @param plan The plan... filled by the planner
-   * @param cost The cost for the the plan
-   * @param message Optional more detailed outcome as a string
-   * @return Result code as described on GetPath action result. (see GetPath.action)
+   * @brief Virtual destructor for the interface
    */
-  virtual uint32_t makePlan(const geometry_msgs::msg::PoseStamped& start, const geometry_msgs::msg::PoseStamped& goal,
-                            double tolerance, std::vector<geometry_msgs::msg::PoseStamped>& plan, double& cost,
-                            std::string& message) = 0;
+  virtual ~MeshRecovery() {};
 
   /**
-   * @brief Requests the planner to cancel, e.g. if it takes too much time.
+   * @brief Requests the recovery behavior to cancel, e.g. if it takes too much
+   * time.
    * @return True if a cancel has been successfully requested, false if not
    * implemented.
    */
   virtual bool cancel() = 0;
 
   /**
-   * @brief Initializes the planner plugin with a user configured name and a shared pointer to the mesh map
-   * @param name The user configured name, which is used as namespace for parameters, etc.
-   * @param mesh_map_ptr A shared pointer to the mesh map instance to access attributes and helper functions, etc.
+   * @brief Initializes the recovery plugin with a name, a tf pointer and a mesh map pointer
+   * @param name The recovery behavior plugin name, defined by the user. It defines the plugins namespace
+   * @param tf_ptr A shared pointer to a transformation buffer
+   * @param mesh_map_ptr A shared pointer to the mesh map
    * @return true if the plugin has been initialized successfully
    */
-  virtual bool initialize(const std::string& name, const std::shared_ptr<mesh_map::MeshMap>& mesh_map_ptr, const rclcpp::Node::SharedPtr& node) = 0;
+  virtual bool initialize(const std::string& name, const std::shared_ptr<tf2_ros::Buffer>& tf_ptr,
+                          const std::shared_ptr<mesh_map::MeshMap>& mesh_map_ptr,
+                          const rclcpp::Node::SharedPtr& node) = 0;
 
-protected:
-  MeshPlanner() {};
 };
+}; /* namespace mbf_mesh_core */
 
-} /* namespace mbf_mesh_core */
-
-#endif /* MESH_MESH_CORE__MESH_PLANNER_H */
+#endif /* MBF_MESH_CORE__ABSTRACT_RECOVERY_HPP */

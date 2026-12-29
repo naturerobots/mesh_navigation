@@ -1,6 +1,6 @@
-#include <mesh_layers/combination_layer.h>
-#include <mesh_map/timer.h>
-#include <mesh_map/mesh_map.h>
+#include <mesh_layers/combination_layer.hpp>
+#include <mesh_map/timer.hpp>
+#include <mesh_map/mesh_map.hpp>
 
 namespace mesh_layers
 {

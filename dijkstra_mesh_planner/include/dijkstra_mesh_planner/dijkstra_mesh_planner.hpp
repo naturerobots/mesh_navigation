@@ -35,12 +35,12 @@
  *
  */
 
-#ifndef MESH_NAVIGATION__dijkstra_mesh_planner_H
-#define MESH_NAVIGATION__DIJKSTRA_MESH_PLANNER_H
+#ifndef MESH_NAVIGATION__DIJKSTRA_MESH_PLANNER_HPP
+#define MESH_NAVIGATION__DIJKSTRA_MESH_PLANNER_HPP
 
-#include <mbf_mesh_core/mesh_planner.h>
+#include <mbf_mesh_core/mesh_planner.hpp>
 #include <mbf_msgs/action/get_path.hpp>
-#include <mesh_map/mesh_map.h>
+#include <mesh_map/mesh_map.hpp>
 #include <nav_msgs/msg/path.hpp>
 
 namespace dijkstra_mesh_planner
@@ -199,4 +199,4 @@ private:
 
 }  // namespace dijkstra_mesh_planner
 
-#endif  // MESH_NAVIGATION__DIJKSTRA_MESH_PLANNER_H
+#endif  // MESH_NAVIGATION__DIJKSTRA_MESH_PLANNER_HPP

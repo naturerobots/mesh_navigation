@@ -1,5 +1,5 @@
 /*
- *  Copyright 2024, Alexander Mock
+ *  Copyright 2024, Justus Braun
  *
  *  Redistribution and use in source and binary forms, with or without
  *  modification, are permitted provided that the following conditions
@@ -31,22 +31,22 @@
  *  POSSIBILITY OF SUCH DAMAGE.
  *
  *  authors:
- *    Alexander Mock <amock@uos.de>
+ *    Justus Braun <jubraun@uos.de>
  *
  */
 
-#ifndef MESH_MAP__BORDER_LAYER_H
-#define MESH_MAP__BORDER_LAYER_H
+#ifndef MESH_MAP__FREESPACE_LAYER_HPP
+#define MESH_MAP__FREESPACE_LAYER_HPP
 
-#include <mesh_map/abstract_layer.h>
+#include <mesh_map/abstract_layer.hpp>
 #include <rclcpp/rclcpp.hpp>
 
 namespace mesh_layers
 {
 /**
- * @brief Costmap layer which calculates the border costs to avoid mesh borders
+ * @brief Costmap layer which calculates the free space in the direction of the vertex normals
  */
-class BorderLayer : public mesh_map::AbstractLayer
+class ClearanceLayer : public mesh_map::AbstractLayer
 {
   /**
    * @brief try read layer from map file
@@ -87,13 +87,6 @@ class BorderLayer : public mesh_map::AbstractLayer
   virtual bool computeLayer() override;
 
   /**
-   * @brief mark vertices with values above the threshold as lethal
-   *
-   * @return true if successfull; else false
-   */
-  bool computeLethals();
-
-  /**
    * @brief deliver the current costmap
    *
    * @return calculated costmap
@@ -122,18 +115,28 @@ class BorderLayer : public mesh_map::AbstractLayer
    */
   rcl_interfaces::msg::SetParametersResult reconfigureCallback(std::vector<rclcpp::Parameter> parameters);
 
-  // latest costmap
-  lvr2::DenseVertexMap<float> border_costs_;
+private:
+  /**
+   * @brief mark vertices without enough clearance as lethal and compute the costs
+   *
+   * @return true if successfull; else false
+   */
+  bool computeLethalsAndCosts();
+
+  // distance along vertex normal until the next face
+  lvr2::DenseVertexMap<float> clearance_;
+  // Actual costs values
+  lvr2::DenseVertexMap<float> costs_;
   // set of all current lethal vertices
   std::set<lvr2::VertexHandle> lethal_vertices_;
 
   rclcpp::node_interfaces::OnSetParametersCallbackHandle::SharedPtr dyn_params_handler_;
   struct {
-    double threshold = 0.5;
-    double border_cost = 1.0;
+    double robot_height = 0.5;
+    double height_inflation = 0.3;
   } config_;
 };
 
 } /* namespace mesh_layers */
 
-#endif  // MESH_MAP__BORDER_LAYER_H
+#endif  // MESH_MAP__FREESPACE_LAYER_HPP

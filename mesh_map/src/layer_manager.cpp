@@ -1,6 +1,6 @@
-#include <mesh_map/layer_manager.h>
-#include <mesh_map/abstract_layer.h>
-#include <mesh_map/mesh_map.h>
+#include <mesh_map/layer_manager.hpp>
+#include <mesh_map/abstract_layer.hpp>
+#include <mesh_map/mesh_map.hpp>
 
 #include <boost/graph/topological_sort.hpp>
 

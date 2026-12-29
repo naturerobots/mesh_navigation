@@ -34,7 +34,7 @@
  *    Sebastian Pütz <spuetz@uni-osnabrueck.de>
  *
  */
-#include "mbf_mesh_nav/mesh_recovery_execution.h"
+#include "mbf_mesh_nav/mesh_recovery_execution.hpp"
 
 namespace mbf_mesh_nav
 {

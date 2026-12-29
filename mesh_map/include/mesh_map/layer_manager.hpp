@@ -35,8 +35,8 @@
  *
  */
 
-#ifndef MESH_MAP__LAYER_MANAGER_H
-#define MESH_MAP__LAYER_MANAGER_H
+#ifndef MESH_MAP__LAYER_MANAGER_HPP
+#define MESH_MAP__LAYER_MANAGER_HPP
 
 #include <boost/graph/adjacency_list.hpp>
 #include <pluginlib/class_loader.hpp>
@@ -44,8 +44,8 @@
 
 #include <lvr2/geometry/Handles.hpp>
 
-#include <mesh_map/abstract_layer.h>
-#include <mesh_map/definitions.h>
+#include <mesh_map/abstract_layer.hpp>
+#include <mesh_map/definitions.hpp>
 
 #include <mesh_msgs/msg/mesh_vertex_costs_stamped.hpp>
 #include <mesh_msgs/msg/mesh_vertex_costs_sparse_stamped.hpp>
@@ -192,4 +192,4 @@ private:
 
 } /* namespace mesh_map */
 
-#endif // MESH_MAP__LAYER_MANAGER_H
+#endif // MESH_MAP__LAYER_MANAGER_HPP

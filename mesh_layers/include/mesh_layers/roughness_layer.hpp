@@ -1,5 +1,5 @@
 /*
- *  Copyright 2024, Justus Braun
+ *  Copyright 2020, Sebastian Pütz
  *
  *  Redistribution and use in source and binary forms, with or without
  *  modification, are permitted provided that the following conditions
@@ -31,22 +31,23 @@
  *  POSSIBILITY OF SUCH DAMAGE.
  *
  *  authors:
- *    Justus Braun <jubraun@uos.de>
+ *    Sebastian Pütz <spuetz@uni-osnabrueck.de>
  *
  */
 
-#ifndef MESH_MAP__FREESPACE_LAYER_H
-#define MESH_MAP__FREESPACE_LAYER_H
+#ifndef MESH_MAP__ROUGHNESS_LAYER_HPP
+#define MESH_MAP__ROUGHNESS_LAYER_HPP
 
-#include <mesh_map/abstract_layer.h>
+#include <mesh_map/abstract_layer.hpp>
 #include <rclcpp/rclcpp.hpp>
 
 namespace mesh_layers
 {
 /**
- * @brief Costmap layer which calculates the free space in the direction of the vertex normals
+ * @brief Costmap layer which calculates the roughness of the surface. This is useful to differentiate paths from
+ * overgrown areas
  */
-class ClearanceLayer : public mesh_map::AbstractLayer
+class RoughnessLayer : public mesh_map::AbstractLayer
 {
   /**
    * @brief try read layer from map file
@@ -63,6 +64,13 @@ class ClearanceLayer : public mesh_map::AbstractLayer
   virtual bool writeLayer() override;
 
   /**
+   * @brief delivers the threshold above which vertices are marked lethal
+   *
+   * @return lethal threshold
+   */
+  virtual float threshold() override;
+
+  /**
    * @brief delivers the default layer value
    *
    * @return default value used for this layer
@@ -73,18 +81,18 @@ class ClearanceLayer : public mesh_map::AbstractLayer
   }
 
   /**
-   * @brief delivers the threshold above which vertices are marked lethal
-   *
-   * @return lethal threshold
-   */
-  virtual float threshold() override;
-
-  /**
    * @brief calculate the values of this layer
    *
    * @return true if successfull; else false
    */
   virtual bool computeLayer() override;
+
+  /**
+   * @brief mark vertices with values above the threshold as lethal
+   *
+   * @return true if successfull; else false
+   */
+  bool computeLethals();
 
   /**
    * @brief deliver the current costmap
@@ -115,28 +123,18 @@ class ClearanceLayer : public mesh_map::AbstractLayer
    */
   rcl_interfaces::msg::SetParametersResult reconfigureCallback(std::vector<rclcpp::Parameter> parameters);
 
-private:
-  /**
-   * @brief mark vertices without enough clearance as lethal and compute the costs
-   *
-   * @return true if successfull; else false
-   */
-  bool computeLethalsAndCosts();
-
-  // distance along vertex normal until the next face
-  lvr2::DenseVertexMap<float> clearance_;
-  // Actual costs values
-  lvr2::DenseVertexMap<float> costs_;
+  // latest costmap
+  lvr2::DenseVertexMap<float> roughness_;
   // set of all current lethal vertices
   std::set<lvr2::VertexHandle> lethal_vertices_;
 
   rclcpp::node_interfaces::OnSetParametersCallbackHandle::SharedPtr dyn_params_handler_;
   struct {
-    double robot_height = 0.5;
-    double height_inflation = 0.3;
+    double threshold = 0.3;
+    double radius = 0.3;
   } config_;
 };
 
 } /* namespace mesh_layers */
 
-#endif  // MESH_MAP__FREESPACE_LAYER_H
+#endif  // MESH_MAP__ROUGHNESS_LAYER_HPP

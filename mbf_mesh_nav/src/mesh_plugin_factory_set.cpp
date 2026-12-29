@@ -2,7 +2,7 @@
  *  mesh_plugin_factory_set.cpp
  */
 
-#include "mbf_mesh_nav/mesh_plugin_factory_set.h"
+#include "mbf_mesh_nav/mesh_plugin_factory_set.hpp"
 
 #include <string>
 #include <utility>

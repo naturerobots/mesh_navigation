@@ -35,8 +35,8 @@
  *
  */
 
-#ifndef MESH_MAP__ABSTRACT_LAYER_H
-#define MESH_MAP__ABSTRACT_LAYER_H
+#ifndef MESH_MAP__ABSTRACT_LAYER_HPP
+#define MESH_MAP__ABSTRACT_LAYER_HPP
 
 #include <functional>
 #include <memory>
@@ -45,7 +45,7 @@
 #include <lvr2/io/AttributeMeshIOBase.hpp>
 #include <rclcpp/node.hpp>
 
-#include <mesh_map/definitions.h>
+#include <mesh_map/definitions.hpp>
 
 namespace mesh_map
 {
@@ -281,4 +281,4 @@ private:
 
 } /* namespace mesh_map */
 
-#endif  // MESH_MAP__ABSTRACT_LAYER_H
+#endif  // MESH_MAP__ABSTRACT_LAYER_HPP

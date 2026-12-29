@@ -35,14 +35,14 @@
  *
  */
 
-#ifndef MBF_MESH_NAV__MESH_CONTROLLER_EXECUTION_H
-#define MBF_MESH_NAV__MESH_CONTROLLER_EXECUTION_H
+#ifndef MBF_MESH_NAV__MESH_CONTROLLER_EXECUTION_HPP
+#define MBF_MESH_NAV__MESH_CONTROLLER_EXECUTION_HPP
 
 #include <memory>
 
 #include <mbf_abstract_nav/abstract_controller_execution.hpp>
-#include <mbf_mesh_core/mesh_controller.h>
-#include <mesh_map/mesh_map.h>
+#include <mbf_mesh_core/mesh_controller.hpp>
+#include <mesh_map/mesh_map.hpp>
 
 namespace mbf_mesh_nav
 {
@@ -112,4 +112,4 @@ private:
 
 } /* namespace mbf_mesh_nav */
 
-#endif /* MBF_MESH_NAV__MESH_CONTROLLER_EXECUTION_H */
+#endif /* MBF_MESH_NAV__MESH_CONTROLLER_EXECUTION_HPP */

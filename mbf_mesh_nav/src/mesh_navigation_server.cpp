@@ -35,13 +35,13 @@
  *
  */
 
-#include "mbf_mesh_nav/mesh_navigation_server.h"
+#include "mbf_mesh_nav/mesh_navigation_server.hpp"
 
 #include <algorithm>
 #include <functional>
 
 #include <geometry_msgs/msg/pose_array.hpp>
-#include <mesh_map/mesh_map.h>
+#include <mesh_map/mesh_map.hpp>
 #include <nav_msgs/msg/path.hpp>
 #include <rclcpp/logging.hpp>
 

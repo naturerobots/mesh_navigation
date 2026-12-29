@@ -1,18 +1,18 @@
 /*
- *  mesh_plugin_factory_set.h
+ *  mesh_plugin_factory_set.hpp
  */
 
-#ifndef MBF_MESH_NAV__MESH_PLUGIN_FACTORY_SET_H
-#define MBF_MESH_NAV__MESH_PLUGIN_FACTORY_SET_H
+#ifndef MBF_MESH_NAV__MESH_PLUGIN_FACTORY_SET_HPP
+#define MBF_MESH_NAV__MESH_PLUGIN_FACTORY_SET_HPP
 
 #include <memory>
 
 #include <mbf_abstract_nav/pluginlib_factory.hpp>
-#include <mbf_mesh_core/mesh_controller.h>
-#include <mbf_mesh_core/mesh_planner.h>
-#include <mbf_mesh_core/mesh_recovery.h>
+#include <mbf_mesh_core/mesh_controller.hpp>
+#include <mbf_mesh_core/mesh_planner.hpp>
+#include <mbf_mesh_core/mesh_recovery.hpp>
 #include <mbf_simple_nav/simple_plugin_factory_set.hpp>
-#include <mesh_map/mesh_map.h>
+#include <mesh_map/mesh_map.hpp>
 
 namespace mbf_mesh_nav
 {
@@ -50,4 +50,4 @@ private:
 
 } /* namespace mbf_mesh_nav */
 
-#endif /* MBF_MESH_NAV__MESH_PLUGIN_FACTORY_SET_H */
+#endif /* MBF_MESH_NAV__MESH_PLUGIN_FACTORY_SET_HPP */

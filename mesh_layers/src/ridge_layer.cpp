@@ -35,8 +35,8 @@
  *
  */
 
-#include "mesh_layers/ridge_layer.h"
-#include <mesh_map/mesh_map.h>
+#include "mesh_layers/ridge_layer.hpp"
+#include <mesh_map/mesh_map.hpp>
 
 #include <lvr2/geometry/BaseVector.hpp>
 #include <lvr2/algorithm/GeometryAlgorithms.hpp>

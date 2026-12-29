@@ -34,7 +34,7 @@
  *    Sebastian Pütz <spuetz@uni-osnabrueck.de>
  */
 
-#include "mbf_mesh_nav/mesh_navigation_server.h"
+#include "mbf_mesh_nav/mesh_navigation_server.hpp"
 #include <mbf_utility/types.hpp>
 #include <signal.h>
 #include <tf2_ros/transform_listener.hpp>

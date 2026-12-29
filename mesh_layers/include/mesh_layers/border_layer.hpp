@@ -1,5 +1,5 @@
 /*
- *  Copyright 2020, Sebastian Pütz
+ *  Copyright 2024, Alexander Mock
  *
  *  Redistribution and use in source and binary forms, with or without
  *  modification, are permitted provided that the following conditions
@@ -31,23 +31,22 @@
  *  POSSIBILITY OF SUCH DAMAGE.
  *
  *  authors:
- *    Sebastian Pütz <spuetz@uni-osnabrueck.de>
+ *    Alexander Mock <amock@uos.de>
  *
  */
 
-#ifndef MESH_MAP__ROUGHNESS_LAYER_H
-#define MESH_MAP__ROUGHNESS_LAYER_H
+#ifndef MESH_MAP__BORDER_LAYER_HPP
+#define MESH_MAP__BORDER_LAYER_HPP
 
-#include <mesh_map/abstract_layer.h>
+#include <mesh_map/abstract_layer.hpp>
 #include <rclcpp/rclcpp.hpp>
 
 namespace mesh_layers
 {
 /**
- * @brief Costmap layer which calculates the roughness of the surface. This is useful to differentiate paths from
- * overgrown areas
+ * @brief Costmap layer which calculates the border costs to avoid mesh borders
  */
-class RoughnessLayer : public mesh_map::AbstractLayer
+class BorderLayer : public mesh_map::AbstractLayer
 {
   /**
    * @brief try read layer from map file
@@ -64,13 +63,6 @@ class RoughnessLayer : public mesh_map::AbstractLayer
   virtual bool writeLayer() override;
 
   /**
-   * @brief delivers the threshold above which vertices are marked lethal
-   *
-   * @return lethal threshold
-   */
-  virtual float threshold() override;
-
-  /**
    * @brief delivers the default layer value
    *
    * @return default value used for this layer
@@ -79,6 +71,13 @@ class RoughnessLayer : public mesh_map::AbstractLayer
   {
     return std::numeric_limits<float>::infinity();
   }
+
+  /**
+   * @brief delivers the threshold above which vertices are marked lethal
+   *
+   * @return lethal threshold
+   */
+  virtual float threshold() override;
 
   /**
    * @brief calculate the values of this layer
@@ -124,17 +123,17 @@ class RoughnessLayer : public mesh_map::AbstractLayer
   rcl_interfaces::msg::SetParametersResult reconfigureCallback(std::vector<rclcpp::Parameter> parameters);
 
   // latest costmap
-  lvr2::DenseVertexMap<float> roughness_;
+  lvr2::DenseVertexMap<float> border_costs_;
   // set of all current lethal vertices
   std::set<lvr2::VertexHandle> lethal_vertices_;
 
   rclcpp::node_interfaces::OnSetParametersCallbackHandle::SharedPtr dyn_params_handler_;
   struct {
-    double threshold = 0.3;
-    double radius = 0.3;
+    double threshold = 0.5;
+    double border_cost = 1.0;
   } config_;
 };
 
 } /* namespace mesh_layers */
 
-#endif  // MESH_MAP__ROUGHNESS_LAYER_H
+#endif  // MESH_MAP__BORDER_LAYER_HPP

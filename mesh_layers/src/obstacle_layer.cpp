@@ -1,6 +1,6 @@
-#include <mesh_layers/obstacle_layer.h>
-#include <mesh_map/mesh_map.h>
-#include <mesh_map/timer.h>
+#include <mesh_layers/obstacle_layer.hpp>
+#include <mesh_map/mesh_map.hpp>
+#include <mesh_map/timer.hpp>
 
 #include <sensor_msgs/msg/point_cloud2.hpp>
 #include <sensor_msgs/point_cloud2_iterator.hpp>

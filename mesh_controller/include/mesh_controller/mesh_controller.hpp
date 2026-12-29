@@ -32,13 +32,13 @@
  *
  */
 
-#ifndef MESH_NAVIGATION__MESH_CONTROLLER_H
-#define MESH_NAVIGATION__MESH_CONTROLLER_H
+#ifndef MESH_NAVIGATION__MESH_CONTROLLER_HPP
+#define MESH_NAVIGATION__MESH_CONTROLLER_HPP
 
-#include <mbf_mesh_core/mesh_controller.h>
+#include <mbf_mesh_core/mesh_controller.hpp>
 #include <mbf_msgs/action/get_path.hpp>
 #include <example_interfaces/msg/float32.hpp>
-#include <mesh_map/mesh_map.h>
+#include <mesh_map/mesh_map.hpp>
 #include <visualization_msgs/msg/marker_array.hpp>
 
 namespace mesh_controller
@@ -202,4 +202,4 @@ private:
 };
 
 } /* namespace mesh_controller */
-#endif /* MESH_NAVIGATION__MESH_CONTROLLER_H */
+#endif /* MESH_NAVIGATION__MESH_CONTROLLER_HPP */

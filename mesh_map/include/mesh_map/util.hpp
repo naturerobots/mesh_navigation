@@ -35,8 +35,8 @@
  *
  */
 
-#ifndef MESH_MAP__UTIL_H
-#define MESH_MAP__UTIL_H
+#ifndef MESH_MAP__UTIL_HPP
+#define MESH_MAP__UTIL_HPP
 
 #include <geometry_msgs/msg/point.hpp>
 #include <geometry_msgs/msg/pose.hpp>
@@ -52,7 +52,7 @@
 #include <lvr2/geometry/PMPMesh.hpp>
 #include <assimp/scene.h>
 
-#include <mesh_map/definitions.h>
+#include <mesh_map/definitions.hpp>
 
 namespace mesh_map
 {
@@ -238,4 +238,4 @@ mesh_map::Normal poseToDirectionVector(
 
 } /* namespace mesh_map */
 
-#endif  // MESH_MAP__UTIL_H
+#endif  // MESH_MAP__UTIL_HPP

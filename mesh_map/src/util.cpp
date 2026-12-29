@@ -35,7 +35,7 @@
  *
  */
 
-#include <mesh_map/util.h>
+#include <mesh_map/util.hpp>
 #include <std_msgs/msg/color_rgba.hpp>
 #include <tf2/LinearMath/Matrix3x3.hpp>
 #include <tf2/LinearMath/Vector3.hpp>

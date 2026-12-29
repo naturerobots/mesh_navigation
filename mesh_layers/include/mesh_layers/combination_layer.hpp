@@ -36,7 +36,7 @@
  */
 #pragma once
 
-#include <mesh_map/abstract_layer.h>
+#include <mesh_map/abstract_layer.hpp>
 #include <rclcpp/rclcpp.hpp>
 
 namespace mesh_layers
