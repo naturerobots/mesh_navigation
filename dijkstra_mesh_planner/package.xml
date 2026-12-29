@@ -2,7 +2,7 @@
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
     <name>dijkstra_mesh_planner</name>
-    <version>3.1.0</version>
+    <version>3.1.1</version>
     <description>The dijkstra_mesh_planner package</description>
     
     <maintainer email="alexander.mock@naturerobots.com">Alexander Mock</maintainer>

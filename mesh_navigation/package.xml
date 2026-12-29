@@ -2,7 +2,7 @@
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
     <name>mesh_navigation</name>
-    <version>3.1.0</version>
+    <version>3.1.1</version>
     <description>The mesh_navigation package provides a layered mesh_map implementation, a Move Base Flex mesh navigation server, as well as mesh navigation plugins for path planning and navigation control.</description>
     
     <maintainer email="alexander.mock@naturerobots.com">Alexander Mock</maintainer>
