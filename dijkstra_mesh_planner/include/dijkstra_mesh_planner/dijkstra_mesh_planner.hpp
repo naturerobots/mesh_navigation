@@ -43,6 +43,8 @@
 #include <mesh_map/mesh_map.hpp>
 #include <nav_msgs/msg/path.hpp>
 
+#include <optional>
+
 namespace dijkstra_mesh_planner
 {
 
@@ -114,6 +116,17 @@ public:
   lvr2::DenseVertexMap<mesh_map::Vector> getVectorMap();
 
 protected:
+  /**
+   * @brief Picks the free vertex closest to the query from the face containing the query.
+   *
+   * @param query[in] 3D query position in the map frame
+   * @param max_dist[in] maximum distance between the query and the mesh surface
+   *
+   * @return the closest free vertex of the containing face, or nullopt if the query is too far away from the mesh or
+   * none of the face's vertices are free
+   */
+  std::optional<lvr2::VertexHandle> pickFreeVertex(const mesh_map::Vector& query, float max_dist) const;
+
   /**
    * @brief runs dijkstra path planning and stores the resulting distances and predecessors to the fields potential and
    * predecessors of this class

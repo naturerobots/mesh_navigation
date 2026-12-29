@@ -14,7 +14,6 @@ using Vector = lvr2::BaseVector<float>;
 class MeshMap;
 class AbstractLayer;
 class LayerManager;
-class NanoFlannMeshAdaptor;
 class LayerTimer;
 
 } // namespace mesh_map

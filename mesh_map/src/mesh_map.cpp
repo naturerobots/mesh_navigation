@@ -304,11 +304,6 @@ bool MeshMap::readMap()
     RCLCPP_INFO_STREAM(node->get_logger(), "The mesh has been loaded successfully with " 
       << mesh_ptr->numVertices() << " vertices and " << mesh_ptr->numFaces() << " faces and "
       << mesh_ptr->numEdges() << " edges.");
-    // build a tree for fast lookups
-    adaptor_ptr = std::make_unique<NanoFlannMeshAdaptor>(mesh_ptr);
-    kd_tree_ptr = std::make_unique<KDTree>(3,*adaptor_ptr, nanoflann::KDTreeSingleIndexAdaptorParams(10));
-    kd_tree_ptr->buildIndex();
-    RCLCPP_INFO(node->get_logger(), "Initialized the k-d tree");
 
     // Create a shared raycasting acceleration data structure
     // We prefer to use the *embree* integration because *embree* is better optimized
@@ -1113,7 +1108,7 @@ bool MeshMap::meshAhead(mesh_map::Vector& pos, lvr2::FaceHandle& face, const flo
   return false;
 }
 
-lvr2::OptionalFaceHandle MeshMap::getContainingFace(const Vector& position, const float& max_dist)
+lvr2::OptionalFaceHandle MeshMap::getContainingFace(const Vector& position, const float& max_dist) const
 {
   auto search_result = searchContainingFace(position, max_dist);
   if(search_result)
@@ -1129,7 +1124,7 @@ boost::optional<std::tuple<           // returns:
     std::array<float, 3>              // -> barycentric coords on closest face
     >> MeshMap::searchContainingFace( // inputs:
       const Vector& query_point,      // -> query point
-      const float& max_dist)          // -> maximum search radius around query point
+      const float& max_dist) const    // -> maximum search radius around query point
 {
 
   const lvr2::Vector3f qp(
@@ -1173,21 +1168,6 @@ boost::optional<std::tuple<           // returns:
 
   RCLCPP_ERROR(node->get_logger(), "[MeshMap::searchContainingFace] Failed to find containing face!");
   return boost::none;
-}
-
-lvr2::OptionalVertexHandle MeshMap::getNearestVertexHandle(const Vector& pos)
-{
-  float querry_point[3] = {pos.x, pos.y, pos.z};
-  size_t ret_index;
-  float out_dist_sqr;
-
-  if(!kd_tree_ptr)
-  {
-    throw std::runtime_error("Tried to access kd tree which is not yet initialized");
-  }
-
-  size_t num_results = kd_tree_ptr->knnSearch(&querry_point[0], 1, &ret_index, &out_dist_sqr);
-  return num_results == 0 ? lvr2::OptionalVertexHandle() : lvr2::VertexHandle(ret_index);
 }
 
 inline const geometry_msgs::msg::Point MeshMap::toPoint(const Vector& vec)
