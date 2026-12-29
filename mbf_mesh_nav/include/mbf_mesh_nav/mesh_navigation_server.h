@@ -41,7 +41,8 @@
 #include <mutex>
 
 
-#include <mbf_simple_nav/simple_navigation_server.h>
+#include <mbf_abstract_nav/abstract_navigation_server.h>
+#include "mesh_plugin_factory_set.h"
 
 #include "mesh_controller_execution.h"
 #include "mesh_planner_execution.h"
@@ -52,10 +53,6 @@
 #include <std_srvs/srv/empty.hpp>
 #include <rclcpp/rclcpp.hpp>
 
-#include <mbf_simple_core/simple_planner.h>
-#include <mbf_simple_core/simple_controller.h>
-#include <mbf_simple_core/simple_recovery.h>
-
 #include <mbf_abstract_nav/abstract_planner_execution.h>
 #include <mbf_abstract_nav/abstract_controller_execution.h>
 #include <mbf_abstract_nav/abstract_recovery_execution.h>
@@ -64,7 +61,6 @@
 #include <mbf_abstract_core/abstract_controller.h>
 #include <mbf_abstract_core/abstract_recovery.h>
 
-#include <pluginlib/class_loader.hpp>
 
 namespace mbf_mesh_nav
 {
@@ -84,18 +80,19 @@ namespace mbf_mesh_nav
  *
  * @ingroup navigation_server move_base_server
  */
-class MeshNavigationServer : public mbf_simple_nav::SimpleNavigationServer
+class MeshNavigationServer : public mbf_abstract_nav::AbstractNavigationServer
 {
 public:
   typedef std::shared_ptr<mesh_map::MeshMap> MeshPtr;
 
   typedef std::shared_ptr<MeshNavigationServer> Ptr;
 
-  using Base = mbf_simple_nav::SimpleNavigationServer;
+  using Base = mbf_abstract_nav::AbstractNavigationServer;
 
   /**
-   * @brief Constructor
+   * @brief Constructor. Loads plugins of the mesh_core and the simple_core types with MeshPluginFactorySet.
    * @param tf_listener_ptr Shared pointer to a common TransformListener
+   * @param node The node the server runs on
    */
   MeshNavigationServer(const TFPtr& tf_listener_ptr, const rclcpp::Node::SharedPtr& node);
 
@@ -117,63 +114,6 @@ public:
   //! shared pointer to a new @ref recovery_execution "RecoveryExecution"
   virtual mbf_abstract_nav::AbstractRecoveryExecution::Ptr
     newRecoveryExecution(const std::string &plugin_name, const mbf_abstract_core::AbstractRecovery::Ptr plugin_ptr);
-
-  /**
-   * @brief Loads the plugin associated with the given planner_type parameter.
-   * @param planner_type The type of the planner plugin to load.
-   * @return true, if the local planner plugin was successfully loaded.
-   */
-  virtual mbf_abstract_core::AbstractPlanner::Ptr loadPlannerPlugin(const std::string& planner_type);
-
-  /**
-   * @brief Initializes the controller plugin with its name and pointer to the
-   * mesh
-   * @param name The name of the planner
-   * @param planner_ptr pointer to the planner object which corresponds to the
-   * name param
-   * @return true if init succeeded, false otherwise
-   */
-  virtual bool initializePlannerPlugin(const std::string& name,
-                                       const mbf_abstract_core::AbstractPlanner::Ptr& planner_ptr);
-
-  /**
-   * @brief Loads the plugin associated with the given controller type parameter
-   * @param controller_type The type of the controller plugin
-   * @return A shared pointer to a new loaded controller, if the controller
-   * plugin was loaded successfully, an empty pointer otherwise.
-   */
-  virtual mbf_abstract_core::AbstractController::Ptr loadControllerPlugin(const std::string& controller_type);
-
-  /**
-   * @brief Initializes the controller plugin with its name, a pointer to the
-   * TransformListener and pointer to the mesh
-   * @param name The name of the controller
-   * @param controller_ptr pointer to the controller object which corresponds to
-   * the name param
-   * @return true if init succeeded, false otherwise
-   */
-  virtual bool initializeControllerPlugin(const std::string& name,
-                                          const mbf_abstract_core::AbstractController::Ptr& controller_ptr);
-
-  /**
-   * @brief Loads a Recovery plugin associated with given recovery type
-   * parameter
-   * @param recovery_name The name of the Recovery plugin
-   * @return A shared pointer to a Recovery plugin, if the plugin was loaded
-   * successfully, an empty pointer otherwise.
-   */
-  virtual mbf_abstract_core::AbstractRecovery::Ptr loadRecoveryPlugin(const std::string& recovery_type);
-
-  /**
-   * @brief Initializes a recovery behavior plugin with its name and pointers to
-   * the global and local meshs
-   * @param name The name of the recovery behavior
-   * @param behavior_ptr pointer to the recovery behavior object which
-   * corresponds to the name param
-   * @return true if init succeeded, false otherwise
-   */
-  virtual bool initializeRecoveryPlugin(const std::string& name,
-                                        const mbf_abstract_core::AbstractRecovery::Ptr& behavior_ptr);
 
   /**
    * @brief Callback method for the check_pose_cost service
@@ -201,14 +141,11 @@ public:
   void callServiceClearMesh(std::shared_ptr<rmw_request_id_t> request_header, std::shared_ptr<std_srvs::srv::Empty::Request> request, std::shared_ptr<std_srvs::srv::Empty::Response> response);
 
 private:
-  //! plugin class loader for recovery behaviors plugins
-  pluginlib::ClassLoader<mbf_mesh_core::MeshRecovery> recovery_plugin_loader_;
-
-  //! plugin class loader for controller plugins
-  pluginlib::ClassLoader<mbf_mesh_core::MeshController> controller_plugin_loader_;
- 
-  //! plugin class loader for planner plugins
-  pluginlib::ClassLoader<mbf_mesh_core::MeshPlanner> planner_plugin_loader_;
+  /**
+   * @brief Constructor that the public constructor delegates to, so the mesh exists before the plugin factories that
+   *        need it are passed to the base class.
+   */
+  MeshNavigationServer(const TFPtr& tf_listener_ptr, const rclcpp::Node::SharedPtr& node, const MeshPtr& mesh_ptr);
 
   //! Shared pointer to the common global mesh
   MeshPtr mesh_ptr_;

@@ -39,6 +39,7 @@ endforeach()
 add_library(mbf_mesh_server
   src/mesh_controller_execution.cpp
   src/mesh_navigation_server.cpp
+  src/mesh_plugin_factory_set.cpp
   src/mesh_planner_execution.cpp
   src/mesh_recovery_execution.cpp
 )
