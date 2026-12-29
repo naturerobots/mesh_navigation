@@ -214,7 +214,7 @@ bool MeshMap::readMap()
               // Tools like MeshLab split vertices more or less in place to create manifold geometries.
               // which is then rolled back by this option.
               aiProcess_JoinIdenticalVertices |
-              aiProcess_GenNormals | 
+              aiProcess_GenSmoothNormals |
               aiProcess_ValidateDataStructure | 
               aiProcess_FindInvalidData);
           if (!ascene)
