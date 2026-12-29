@@ -2,6 +2,13 @@
 Changelog for package dijkstra_mesh_planner
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+3.1.1 (2026-12-29)
+------------------
+* Find start and goal via the closest surface point instead of the closest vertex
+* Pick start and goal vertices that are below the cost limit
+* Reject start and goal poses that are more than 0.4 m away from the mesh
+* Fix swapped INVALID_START and INVALID_GOAL results
+
 3.1.0 (2026-12-29)
 ------------------
 * Rename headers from .h to .hpp. The old .h headers are removed

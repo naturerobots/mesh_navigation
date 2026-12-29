@@ -2,6 +2,9 @@
 Changelog for package mesh_navigation
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+3.1.1 (2026-12-29)
+------------------
+
 3.1.0 (2026-12-29)
 ------------------
 * Support Humble, Jazzy and Lyrical

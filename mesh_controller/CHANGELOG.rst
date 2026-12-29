@@ -2,6 +2,9 @@
 Changelog for package mesh_controller
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+3.1.1 (2026-12-29)
+------------------
+
 3.1.0 (2026-12-29)
 ------------------
 * Rename headers from .h to .hpp. The old .h headers are removed
