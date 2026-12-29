@@ -35,8 +35,10 @@
  *
  */
 
+#include <algorithm>
 #include <chrono>
 #include <dijkstra_mesh_planner/dijkstra_mesh_planner.hpp>
+#include <limits>
 #include <lvr2/util/Meap.hpp>
 #include <mbf_msgs/action/get_path.hpp>
 #include <mesh_map/util.hpp>
@@ -79,6 +81,20 @@ uint32_t DijkstraMeshPlanner::makePlan(const geometry_msgs::msg::PoseStamped& st
 
   // call dijkstra with the goal pose as seed / start vertex
   uint32_t outcome = dijkstra(goal_vec, start_vec, path);
+
+  // The poses are passed swapped, so the start of the wavefront is the goal of the plan and vice versa
+  if (outcome == mbf_msgs::action::GetPath::Result::INVALID_START)
+  {
+    outcome = mbf_msgs::action::GetPath::Result::INVALID_GOAL;
+    message = "Could not find a free vertex close enough to the given goal pose";
+    RCLCPP_WARN_STREAM(node_->get_logger(), message);
+  }
+  else if (outcome == mbf_msgs::action::GetPath::Result::INVALID_GOAL)
+  {
+    outcome = mbf_msgs::action::GetPath::Result::INVALID_START;
+    message = "Could not find a free vertex close enough to the given start pose";
+    RCLCPP_WARN_STREAM(node_->get_logger(), message);
+  }
 
   path.reverse();
 
@@ -208,6 +224,32 @@ void DijkstraMeshPlanner::computeVectorMap()
   mesh_map_->setVectorMap(vector_map_);
 }
 
+std::optional<lvr2::VertexHandle> DijkstraMeshPlanner::pickFreeVertex(const mesh_map::Vector& query, float max_dist) const
+{
+  const auto face_opt = mesh_map_->getContainingFace(query, max_dist);
+
+  if (!face_opt)
+  {
+      return std::nullopt;
+  }
+
+  const auto mesh = mesh_map_->mesh();
+  const auto& vertex_costs = mesh_map_->vertexCosts();
+  const auto& invalid = mesh_map_->invalid;
+
+  auto vertices = mesh->getVerticesOfFace(face_opt.unwrap());
+  std::sort(vertices.begin(), vertices.end(), [&](const auto& a, const auto& b) {
+    return mesh->getVertexPosition(a).squaredDistanceFrom(query) < mesh->getVertexPosition(b).squaredDistanceFrom(query);
+  });
+
+  for (const auto& vH : vertices)
+  {
+    if (!invalid[vH] && vertex_costs[vH] <= config_.cost_limit)
+      return vH;
+  }
+  return std::nullopt;
+}
+
 uint32_t DijkstraMeshPlanner::dijkstra(const mesh_map::Vector& start, const mesh_map::Vector& goal,
                                        std::list<lvr2::VertexHandle>& path)
 {
@@ -231,9 +273,10 @@ uint32_t DijkstraMeshPlanner::dijkstra(const mesh_map::Vector& original_start, c
   mesh_map_->publishDebugPoint(original_start, mesh_map::color(0, 1, 0), "start_point");
   mesh_map_->publishDebugPoint(original_goal, mesh_map::color(0, 0, 1), "goal_point");
 
-  // Find the closest vertex handle of start and goal
-  const auto& start_opt = mesh_map_->getNearestVertexHandle(original_start);
-  const auto& goal_opt = mesh_map_->getNearestVertexHandle(original_goal);
+  // Pick the closest free vertices of the faces containing start and goal
+  constexpr float max_dist = 0.4;
+  const auto start_opt = pickFreeVertex(original_start, max_dist);
+  const auto goal_opt = pickFreeVertex(original_goal, max_dist);
   // reset cancel planning
   cancel_planning_ = false;
 
@@ -242,8 +285,8 @@ uint32_t DijkstraMeshPlanner::dijkstra(const mesh_map::Vector& original_start, c
   if (!goal_opt)
     return mbf_msgs::action::GetPath::Result::INVALID_GOAL;
 
-  const auto& start_vertex = start_opt.unwrap();
-  const auto& goal_vertex = goal_opt.unwrap();
+  const auto& start_vertex = *start_opt;
+  const auto& goal_vertex = *goal_opt;
 
   path.clear();
   distances.clear();
