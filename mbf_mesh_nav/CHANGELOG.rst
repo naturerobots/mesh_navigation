@@ -2,6 +2,13 @@
 Changelog for package mbf_mesh_nav
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+3.1.0 (2026-12-29)
+------------------
+* Rename headers from .h to .hpp. The old .h headers are removed
+* Require Move Base Flex >= 1.3.0
+* Add plugin factory to load simple and mesh plugins
+* Support Humble, Jazzy and Lyrical
+
 3.0.1 (2026-08-15)
 ------------------
 * Update maintainer information

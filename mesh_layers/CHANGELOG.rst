@@ -2,6 +2,13 @@
 Changelog for package mesh_layers
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+3.1.0 (2026-12-29)
+------------------
+* Rename headers from .h to .hpp. The old .h headers are removed
+* Fix writeLayer of the inflation layer
+* Fix wavefront initialization for isolated lethal vertices
+* Support Humble, Jazzy and Lyrical
+
 3.0.1 (2026-08-15)
 ------------------
 * Update maintainer information

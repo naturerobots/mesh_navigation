@@ -2,7 +2,7 @@
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
     <name>mbf_mesh_core</name>
-    <version>3.0.1</version>
+    <version>3.1.0</version>
     <description>The mbf_mesh_core package</description>
 
     <maintainer email="alexander.mock@naturerobots.com">Alexander Mock</maintainer>
@@ -16,7 +16,7 @@
     <buildtool_depend>ament_cmake_ros</buildtool_depend>
 
     <depend>geometry_msgs</depend>
-    <depend>mbf_abstract_core</depend>
+    <depend version_gte="1.3.0">mbf_abstract_core</depend>
     <depend>mesh_map</depend>
 
     <export>
