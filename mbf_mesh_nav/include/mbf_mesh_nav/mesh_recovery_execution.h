@@ -38,7 +38,7 @@
 #ifndef MBF_MESH_NAV__MESH_RECOVERY_EXECUTION_H
 #define MBF_MESH_NAV__MESH_RECOVERY_EXECUTION_H
 
-#include <mbf_abstract_nav/abstract_recovery_execution.h>
+#include <mbf_abstract_nav/abstract_recovery_execution.hpp>
 #include <mbf_mesh_core/mesh_recovery.h>
 #include <mesh_map/mesh_map.h>
 

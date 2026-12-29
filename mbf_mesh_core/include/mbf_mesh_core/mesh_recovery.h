@@ -40,7 +40,7 @@
 #include <string>
 #include <memory>
 
-#include <mbf_abstract_core/abstract_recovery.h>
+#include <mbf_abstract_core/abstract_recovery.hpp>
 #include <mesh_map/mesh_map.h>
 
 namespace mbf_mesh_core

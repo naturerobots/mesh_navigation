@@ -7,11 +7,11 @@
 
 #include <memory>
 
-#include <mbf_abstract_nav/pluginlib_factory.h>
+#include <mbf_abstract_nav/pluginlib_factory.hpp>
 #include <mbf_mesh_core/mesh_controller.h>
 #include <mbf_mesh_core/mesh_planner.h>
 #include <mbf_mesh_core/mesh_recovery.h>
-#include <mbf_simple_nav/simple_plugin_factory_set.h>
+#include <mbf_simple_nav/simple_plugin_factory_set.hpp>
 #include <mesh_map/mesh_map.h>
 
 namespace mbf_mesh_nav

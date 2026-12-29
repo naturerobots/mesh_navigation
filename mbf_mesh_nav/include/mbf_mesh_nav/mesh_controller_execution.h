@@ -40,7 +40,7 @@
 
 #include <memory>
 
-#include <mbf_abstract_nav/abstract_controller_execution.h>
+#include <mbf_abstract_nav/abstract_controller_execution.hpp>
 #include <mbf_mesh_core/mesh_controller.h>
 #include <mesh_map/mesh_map.h>
 

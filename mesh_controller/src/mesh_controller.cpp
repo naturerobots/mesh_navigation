@@ -42,7 +42,7 @@
 #include <mesh_map/util.h>
 #include <pluginlib/class_list_macros.hpp>
 #include <tf2_geometry_msgs/tf2_geometry_msgs.hpp>
-#include <mbf_utility/exe_path_exception.h>
+#include <mbf_utility/exe_path_exception.hpp>
 
 PLUGINLIB_EXPORT_CLASS(mesh_controller::MeshController, mbf_mesh_core::MeshController);
 

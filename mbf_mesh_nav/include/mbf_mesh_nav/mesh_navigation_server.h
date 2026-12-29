@@ -41,7 +41,7 @@
 #include <mutex>
 
 
-#include <mbf_abstract_nav/abstract_navigation_server.h>
+#include <mbf_abstract_nav/abstract_navigation_server.hpp>
 #include "mesh_plugin_factory_set.h"
 
 #include "mesh_controller_execution.h"
@@ -53,13 +53,13 @@
 #include <std_srvs/srv/empty.hpp>
 #include <rclcpp/rclcpp.hpp>
 
-#include <mbf_abstract_nav/abstract_planner_execution.h>
-#include <mbf_abstract_nav/abstract_controller_execution.h>
-#include <mbf_abstract_nav/abstract_recovery_execution.h>
+#include <mbf_abstract_nav/abstract_planner_execution.hpp>
+#include <mbf_abstract_nav/abstract_controller_execution.hpp>
+#include <mbf_abstract_nav/abstract_recovery_execution.hpp>
 
-#include <mbf_abstract_core/abstract_planner.h>
-#include <mbf_abstract_core/abstract_controller.h>
-#include <mbf_abstract_core/abstract_recovery.h>
+#include <mbf_abstract_core/abstract_planner.hpp>
+#include <mbf_abstract_core/abstract_controller.hpp>
+#include <mbf_abstract_core/abstract_recovery.hpp>
 
 
 namespace mbf_mesh_nav

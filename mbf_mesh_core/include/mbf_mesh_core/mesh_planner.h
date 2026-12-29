@@ -42,7 +42,7 @@
 #include <vector>
 
 #include <geometry_msgs/msg/pose_stamped.hpp>
-#include <mbf_abstract_core/abstract_planner.h>
+#include <mbf_abstract_core/abstract_planner.hpp>
 #include <mesh_map/mesh_map.h>
 
 namespace mbf_mesh_core

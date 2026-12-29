@@ -43,7 +43,7 @@
 
 #include <geometry_msgs/msg/pose_stamped.hpp>
 #include <geometry_msgs/msg/twist_stamped.hpp>
-#include <mbf_abstract_core/abstract_controller.h>
+#include <mbf_abstract_core/abstract_controller.hpp>
 #include <mesh_map/mesh_map.h>
 
 namespace mbf_mesh_core
