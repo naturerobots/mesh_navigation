@@ -73,10 +73,10 @@
 #include <visualization_msgs/msg/marker.hpp>
 #include <visualization_msgs/msg/marker_array.hpp>
 
-#include <mesh_map/abstract_layer.h>
-#include <mesh_map/mesh_map.h>
-#include <mesh_map/util.h>
-#include <mesh_map/timer.h>
+#include <mesh_map/abstract_layer.hpp>
+#include <mesh_map/mesh_map.hpp>
+#include <mesh_map/util.hpp>
+#include <mesh_map/timer.hpp>
 #include <mesh_msgs/msg/mesh_geometry_stamped.hpp>
 #include <mesh_msgs_conversions/conversions.h>
 

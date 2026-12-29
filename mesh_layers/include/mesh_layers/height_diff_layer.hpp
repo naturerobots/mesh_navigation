@@ -1,5 +1,5 @@
 /*
- *  Copyright 2020, The authors
+ *  Copyright 2020, Sebastian Pütz
  *
  *  Redistribution and use in source and binary forms, with or without
  *  modification, are permitted provided that the following conditions
@@ -31,23 +31,22 @@
  *  POSSIBILITY OF SUCH DAMAGE.
  *
  *  authors:
- *    Malte kl. Piening <malte@klpiening.de>
+ *    Sebastian Pütz <spuetz@uni-osnabrueck.de>
  *
  */
 
-#ifndef MESH_MAP__RIDGE_LAYER_H
-#define MESH_MAP__RIDGE_LAYER_H
+#ifndef MESH_MAP__HEIGHTDIFF_LAYER_HPP
+#define MESH_MAP__HEIGHTDIFF_LAYER_HPP
 
-#include <mesh_map/abstract_layer.h>
+#include <mesh_map/abstract_layer.hpp>
 #include <rclcpp/rclcpp.hpp>
 
 namespace mesh_layers
 {
 /**
- * @brief Costmap layer which assigns high costs to ridges. This is useful for dam avoidance in agricultural
- * applications
+ * @brief Costmap layer which calculates the height difference to avoid steep regions
  */
-class RidgeLayer : public mesh_map::AbstractLayer
+class HeightDiffLayer : public mesh_map::AbstractLayer
 {
   /**
    * @brief try read layer from map file
@@ -64,13 +63,6 @@ class RidgeLayer : public mesh_map::AbstractLayer
   virtual bool writeLayer() override;
 
   /**
-   * @brief delivers the threshold above which vertices are marked lethal
-   *
-   * @return lethal threshold
-   */
-  virtual float threshold() override;
-
-  /**
    * @brief delivers the default layer value
    *
    * @return default value used for this layer
@@ -79,6 +71,13 @@ class RidgeLayer : public mesh_map::AbstractLayer
   {
     return std::numeric_limits<float>::infinity();
   }
+
+  /**
+   * @brief delivers the threshold above which vertices are marked lethal
+   *
+   * @return lethal threshold
+   */
+  virtual float threshold() override;
 
   /**
    * @brief calculate the values of this layer
@@ -114,8 +113,6 @@ class RidgeLayer : public mesh_map::AbstractLayer
   /**
    * @brief initializes this layer plugin
    *
-   * @param name name of this plugin
-   *
    * @return true if initialization was successfull; else false
    */
   virtual bool initialize() override;
@@ -125,18 +122,18 @@ class RidgeLayer : public mesh_map::AbstractLayer
    */
   rcl_interfaces::msg::SetParametersResult reconfigureCallback(std::vector<rclcpp::Parameter> parameters);
 
-  // costmap
-  lvr2::DenseVertexMap<float> ridge_;
-  // set of lethal vertices
+  // latest costmap
+  lvr2::DenseVertexMap<float> height_diff_;
+  // set of all current lethal vertices
   std::set<lvr2::VertexHandle> lethal_vertices_;
 
   rclcpp::node_interfaces::OnSetParametersCallbackHandle::SharedPtr dyn_params_handler_;
   struct {
-    double threshold = 0.3;
+    double threshold = 0.185;
     double radius = 0.3;
   } config_;
 };
 
 } /* namespace mesh_layers */
 
-#endif  // MESH_MAP__RIDGE_LAYER_H
+#endif  // MESH_MAP__HEIGHTDIFF_LAYER_HPP

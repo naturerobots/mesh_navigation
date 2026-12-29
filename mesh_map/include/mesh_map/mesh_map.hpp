@@ -35,8 +35,8 @@
  *
  */
 
-#ifndef MESH_MAP__MESH_MAP_H
-#define MESH_MAP__MESH_MAP_H
+#ifndef MESH_MAP__MESH_MAP_HPP
+#define MESH_MAP__MESH_MAP_HPP
 
 #include <atomic>
 #include <mutex>
@@ -44,8 +44,8 @@
 #include <unordered_map>
 #include <memory>
 
-#include <mesh_map/abstract_layer.h>
-#include <mesh_map/layer_manager.h>
+#include <mesh_map/abstract_layer.hpp>
+#include <mesh_map/layer_manager.hpp>
 #include <mesh_msgs/msg/mesh_geometry_stamped.hpp>
 #include <mesh_msgs/msg/mesh_vertex_colors_stamped.hpp>
 #include <mesh_msgs/msg/mesh_vertex_costs_stamped.hpp>
@@ -67,7 +67,7 @@
 #include <lvr2/geometry/PMPMesh.hpp>
 
 #include "nanoflann.hpp"
-#include "nanoflann_mesh_adaptor.h"
+#include "nanoflann_mesh_adaptor.hpp"
 
 namespace mesh_map
 {
@@ -602,4 +602,4 @@ private:
 
 } /* namespace mesh_map */
 
-#endif  // MESH_NAVIGATION__MESH_MAP_H
+#endif  // MESH_NAVIGATION__MESH_MAP_HPP

@@ -35,10 +35,10 @@
  *
  */
 
-#ifndef MESH_MAP__OBSTACLE_LAYER_H
-#define MESH_MAP__OBSTACLE_LAYER_H
+#ifndef MESH_MAP__OBSTACLE_LAYER_HPP
+#define MESH_MAP__OBSTACLE_LAYER_HPP
 
-#include <mesh_map/abstract_layer.h>
+#include <mesh_map/abstract_layer.hpp>
 #include <rclcpp/rclcpp.hpp>
 #include <sensor_msgs/msg/point_cloud2.hpp>
 
@@ -152,4 +152,4 @@ private:
 
 } /* namespace mesh_layers */
 
-#endif  // MESH_MAP__OBSTACLE_LAYER_H
+#endif  // MESH_MAP__OBSTACLE_LAYER_HPP

@@ -35,10 +35,10 @@
  *
  */
 
-#ifndef MESH_MAP__INFLATION_LAYER_H
-#define MESH_MAP__INFLATION_LAYER_H
+#ifndef MESH_MAP__INFLATION_LAYER_HPP
+#define MESH_MAP__INFLATION_LAYER_HPP
 
-#include <mesh_map/abstract_layer.h>
+#include <mesh_map/abstract_layer.hpp>
 #include <lvr2/geometry/PMPMesh.hpp>
 #include <rclcpp/rclcpp.hpp>
 
@@ -250,4 +250,4 @@ public:
 
 } /* namespace mesh_layers */
 
-#endif  // MESH_MAP__INFLATION_LAYER_H
+#endif  // MESH_MAP__INFLATION_LAYER_HPP

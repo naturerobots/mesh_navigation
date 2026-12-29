@@ -38,11 +38,11 @@
 #include <lvr2/geometry/HalfEdgeMesh.hpp>
 #include <lvr2/util/Meap.hpp>
 #include <mbf_msgs/action/exe_path.hpp>
-#include <mesh_controller/mesh_controller.h>
-#include <mesh_map/util.h>
+#include <mesh_controller/mesh_controller.hpp>
+#include <mesh_map/util.hpp>
 #include <pluginlib/class_list_macros.hpp>
 #include <tf2_geometry_msgs/tf2_geometry_msgs.hpp>
-#include <mbf_utility/exe_path_exception.h>
+#include <mbf_utility/exe_path_exception.hpp>
 
 PLUGINLIB_EXPORT_CLASS(mesh_controller::MeshController, mbf_mesh_core::MeshController);
 

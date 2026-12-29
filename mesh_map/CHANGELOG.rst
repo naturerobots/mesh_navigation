@@ -2,6 +2,12 @@
 Changelog for package mesh_map
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+3.1.0 (2026-12-29)
+------------------
+* Rename headers from .h to .hpp. The old .h headers are removed
+* Fix calculation of closest point barycentric coordinates
+* Support Humble, Jazzy and Lyrical
+
 3.0.1 (2026-08-15)
 ------------------
 * Update maintainer information

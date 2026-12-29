@@ -35,14 +35,14 @@
  *
  */
 
-#include "mesh_layers/inflation_layer.h"
+#include "mesh_layers/inflation_layer.hpp"
 #include <limits>
-#include <mesh_map/mesh_map.h>
+#include <mesh_map/mesh_map.hpp>
 
 #include <lvr2/util/Meap.hpp>
 #include <pluginlib/class_list_macros.hpp>
-#include <mesh_map/util.h>
-#include <mesh_map/timer.h>
+#include <mesh_map/util.hpp>
+#include <mesh_map/timer.hpp>
 
 PLUGINLIB_EXPORT_CLASS(mesh_layers::InflationLayer, mesh_map::AbstractLayer);
 

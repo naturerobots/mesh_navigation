@@ -1,5 +1,5 @@
 #include <gtest/gtest.h>
-#include <mesh_layers/inflation_layer.h>
+#include <mesh_layers/inflation_layer.hpp>
 #include <lvr2/util/Synthetic.hpp>
 
 using mesh_map::Vector;

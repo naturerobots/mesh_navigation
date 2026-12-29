@@ -35,12 +35,12 @@
  *
  */
 
-#ifndef MBF_MESH_NAV__MESH_PLANNER_EXECUTION_H
-#define MBF_MESH_NAV__MESH_PLANNER_EXECUTION_H
+#ifndef MBF_MESH_NAV__MESH_PLANNER_EXECUTION_HPP
+#define MBF_MESH_NAV__MESH_PLANNER_EXECUTION_HPP
 
-#include <mbf_abstract_nav/abstract_planner_execution.h>
-#include <mbf_mesh_core/mesh_planner.h>
-#include <mesh_map/mesh_map.h>
+#include <mbf_abstract_nav/abstract_planner_execution.hpp>
+#include <mbf_mesh_core/mesh_planner.hpp>
+#include <mesh_map/mesh_map.hpp>
 
 namespace mbf_mesh_nav
 {
@@ -105,4 +105,4 @@ private:
 
 } /* namespace mbf_mesh_nav */
 
-#endif /* MBF_MESH_NAV__MESH_PLANNER_EXECUTION_H */
+#endif /* MBF_MESH_NAV__MESH_PLANNER_EXECUTION_HPP */

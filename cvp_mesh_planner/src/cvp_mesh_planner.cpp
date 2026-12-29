@@ -39,10 +39,10 @@
 #include <lvr2/util/Meap.hpp>
 
 #include <chrono>
-#include <mesh_map/util.h>
+#include <mesh_map/util.hpp>
 #include <pluginlib/class_list_macros.hpp>
 
-#include "cvp_mesh_planner/cvp_mesh_planner.h"
+#include "cvp_mesh_planner/cvp_mesh_planner.hpp"
 //#define DEBUG
 //#define USE_UPDATE_WITH_S
 //#define USE_UPDATE_FMM

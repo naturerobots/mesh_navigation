@@ -1,4 +1,4 @@
-#include <mesh_map/abstract_layer.h>
+#include <mesh_map/abstract_layer.hpp>
 #include <pluginlib/class_list_macros.hpp>
 
 namespace mesh_map {

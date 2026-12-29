@@ -35,45 +35,50 @@
  *
  */
 
-#ifndef MESH_MAP__NANOFLANN_MESH_ADAPTOR_H
-#define MESH_MAP__NANOFLANN_MESH_ADAPTOR_H
+#ifndef MBF_MESH_NAV__MESH_RECOVERY_EXECUTION_HPP
+#define MBF_MESH_NAV__MESH_RECOVERY_EXECUTION_HPP
 
-#include <lvr2/geometry/PMPMesh.hpp>
-#include "nanoflann.hpp"
-#include <mesh_map/util.h>
+#include <mbf_abstract_nav/abstract_recovery_execution.hpp>
+#include <mbf_mesh_core/mesh_recovery.hpp>
+#include <mesh_map/mesh_map.hpp>
 
-namespace mesh_map
+namespace mbf_mesh_nav
 {
-
-struct NanoFlannMeshAdaptor
+/**
+ * @brief The MeshRecoveryExecution binds a local and a global mesh to the
+ * AbstractRecoveryExecution and uses the nav_core/MeshRecovery class as base
+ * plugin interface. This class makes move_base_flex compatible to the old
+ * move_base.
+ *
+ * @ingroup recovery_execution move_base_server
+ */
+class MeshRecoveryExecution : public mbf_abstract_nav::AbstractRecoveryExecution
 {
-  const std::shared_ptr<lvr2::PMPMesh<Vector> > mesh;
+public:
+  typedef std::shared_ptr<mesh_map::MeshMap> MeshPtr;
+  typedef std::shared_ptr<MeshRecoveryExecution> Ptr;
 
-  /// The constructor that sets the data set source
-  NanoFlannMeshAdaptor(const std::shared_ptr<lvr2::PMPMesh<Vector> > mesh) 
-  :mesh(mesh) 
-  { }
+  /**
+   * @brief Constructor
+   * @param tf_listener_ptr Shared pointer to a common tf listener
+   * @param global_mesh Shared pointer to the global mesh.
+   * @param local_mesh Shared pointer to the local mesh.
+   */
+  MeshRecoveryExecution(const std::string name, 
+                        const mbf_mesh_core::MeshRecovery::Ptr& recovery_ptr,
+                        const mbf_utility::RobotInformation::ConstPtr& robot_info,
+                        const MeshPtr& mesh_ptr,
+                        const rclcpp::Node::SharedPtr& node);
+  /**
+   * Destructor
+   */
+  virtual ~MeshRecoveryExecution();
 
-  inline lvr2::Index kdtree_get_point_count() const { return mesh->nextVertexIndex(); }
+protected:
+  //! Shared pointer to the mesh for 3D navigation planning
+  const MeshPtr mesh_ptr_;
+};
 
-  inline float kdtree_get_pt(const lvr2::Index idx, const size_t dim) const
-  {
-    const lvr2::VertexHandle vH(idx);
-    if(mesh->containsVertex(vH))
-    {
-      const Vector& vertex = mesh->getVertexPosition(vH);
-      if (dim == 0) return vertex.x;
-      else if (dim == 1) return vertex.y;
-      else return vertex.z;
-    }
-    return std::nanf("");
-  }
+} /* namespace mbf_mesh_nav */
 
-  template <class BBOX>
-  bool kdtree_get_bbox(BBOX& /*bb*/) const { return false; }
-
-}; // end of PointCloudAdaptor
-
-} // namespace mesh_map
-
-#endif /* MESH_MAP__NANOFLANN_MESH_ADAPTOR_H */
+#endif /* MBF_MESH_NAV__MESH_RECOVERY_EXECUTION_HPP */

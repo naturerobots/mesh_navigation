@@ -1,5 +1,5 @@
-#ifndef MESH_MAP__DEFINITIONS_H
-#define MESH_MAP__DEFINITIONS_H
+#ifndef MESH_MAP__DEFINITIONS_HPP
+#define MESH_MAP__DEFINITIONS_HPP
 
 #include <lvr2/geometry/BaseVector.hpp>
 #include <lvr2/geometry/Normal.hpp>
@@ -19,4 +19,4 @@ class LayerTimer;
 
 } // namespace mesh_map
 
-#endif // MESH_MAP__DEFINITIONS_H
+#endif // MESH_MAP__DEFINITIONS_HPP

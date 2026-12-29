@@ -35,8 +35,8 @@
  *
  */
 
-#ifndef MESH_MAP__TIMER_H
-#define MESH_MAP__TIMER_H
+#ifndef MESH_MAP__TIMER_HPP
+#define MESH_MAP__TIMER_HPP
 
 #include <chrono>
 #include <string>

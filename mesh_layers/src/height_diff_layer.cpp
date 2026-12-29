@@ -35,8 +35,8 @@
  *
  */
 
-#include "mesh_layers/height_diff_layer.h"
-#include <mesh_map/mesh_map.h>
+#include "mesh_layers/height_diff_layer.hpp"
+#include <mesh_map/mesh_map.hpp>
 
 #include <lvr2/algorithm/GeometryAlgorithms.hpp>
 #include <lvr2/algorithm/NormalAlgorithms.hpp>

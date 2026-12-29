@@ -34,8 +34,8 @@
  *
  */
 
-#ifndef MBF_MESH_CORE__MESH_CONTROLLER_H
-#define MBF_MESH_CORE__MESH_CONTROLLER_H
+#ifndef MBF_MESH_CORE__MESH_CONTROLLER_HPP
+#define MBF_MESH_CORE__MESH_CONTROLLER_HPP
 
 #include <memory>
 #include <string>
@@ -43,8 +43,8 @@
 
 #include <geometry_msgs/msg/pose_stamped.hpp>
 #include <geometry_msgs/msg/twist_stamped.hpp>
-#include <mbf_abstract_core/abstract_controller.h>
-#include <mesh_map/mesh_map.h>
+#include <mbf_abstract_core/abstract_controller.hpp>
+#include <mesh_map/mesh_map.hpp>
 
 namespace mbf_mesh_core
 {
@@ -112,4 +112,4 @@ public:
 };
 } /* namespace mbf_mesh_core */
 
-#endif /* MBF_MESH_NAVIGATION__MESH_CONTROLLER_H */
+#endif /* MBF_MESH_NAVIGATION__MESH_CONTROLLER_HPP */
