@@ -44,23 +44,10 @@
 #include <mbf_abstract_nav/abstract_navigation_server.hpp>
 #include "mesh_plugin_factory_set.hpp"
 
-#include "mesh_controller_execution.hpp"
-#include "mesh_planner_execution.hpp"
-#include "mesh_recovery_execution.hpp"
-
 #include <mbf_msgs/srv/check_path.hpp>
 #include <mbf_msgs/srv/check_pose.hpp>
 #include <std_srvs/srv/empty.hpp>
 #include <rclcpp/rclcpp.hpp>
-
-#include <mbf_abstract_nav/abstract_planner_execution.hpp>
-#include <mbf_abstract_nav/abstract_controller_execution.hpp>
-#include <mbf_abstract_nav/abstract_recovery_execution.hpp>
-
-#include <mbf_abstract_core/abstract_planner.hpp>
-#include <mbf_abstract_core/abstract_controller.hpp>
-#include <mbf_abstract_core/abstract_recovery.hpp>
-
 
 namespace mbf_mesh_nav
 {
@@ -102,18 +89,6 @@ public:
   virtual ~MeshNavigationServer();
 
   virtual void stop();
-
-  //! shared pointer to a new @ref planner_execution "PlannerExecution"
-  virtual mbf_abstract_nav::AbstractPlannerExecution::Ptr
-    newPlannerExecution(const std::string &plugin_name, const mbf_abstract_core::AbstractPlanner::Ptr plugin_ptr);
-
-  //! shared pointer to a new @ref controller_execution "ControllerExecution"
-  virtual mbf_abstract_nav::AbstractControllerExecution::Ptr
-    newControllerExecution(const std::string &plugin_name, const mbf_abstract_core::AbstractController::Ptr plugin_ptr);
-
-  //! shared pointer to a new @ref recovery_execution "RecoveryExecution"
-  virtual mbf_abstract_nav::AbstractRecoveryExecution::Ptr
-    newRecoveryExecution(const std::string &plugin_name, const mbf_abstract_core::AbstractRecovery::Ptr plugin_ptr);
 
   /**
    * @brief Callback method for the check_pose_cost service
