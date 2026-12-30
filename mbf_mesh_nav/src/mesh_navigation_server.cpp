@@ -74,30 +74,6 @@ MeshNavigationServer::MeshNavigationServer(const TFPtr& tf_listener_ptr, const r
   initializeServerComponents();
 }
 
-mbf_abstract_nav::AbstractPlannerExecution::Ptr MeshNavigationServer::newPlannerExecution(
-    const std::string &plugin_name, const mbf_abstract_core::AbstractPlanner::Ptr plugin_ptr)
-{
-  return std::make_shared<mbf_mesh_nav::MeshPlannerExecution>(
-      plugin_name, std::static_pointer_cast<mbf_mesh_core::MeshPlanner>(plugin_ptr), robot_info_, mesh_ptr_, node_);
-}
-
-mbf_abstract_nav::AbstractControllerExecution::Ptr MeshNavigationServer::newControllerExecution(
-    const std::string &plugin_name, const mbf_abstract_core::AbstractController::Ptr plugin_ptr)
-{
-  return std::make_shared<mbf_mesh_nav::MeshControllerExecution>(
-      plugin_name, std::static_pointer_cast<mbf_mesh_core::MeshController>(plugin_ptr), robot_info_,
-      vel_pub_, goal_pub_,
-      mesh_ptr_, node_);
-}
-
-mbf_abstract_nav::AbstractRecoveryExecution::Ptr MeshNavigationServer::newRecoveryExecution(
-    const std::string &plugin_name, const mbf_abstract_core::AbstractRecovery::Ptr plugin_ptr)
-{
-  return std::make_shared<mbf_mesh_nav::MeshRecoveryExecution>(
-      plugin_name, std::static_pointer_cast<mbf_mesh_core::MeshRecovery>(plugin_ptr), robot_info_,
-      mesh_ptr_, node_);
-}
-
 void MeshNavigationServer::stop()
 {
   Base::stop();

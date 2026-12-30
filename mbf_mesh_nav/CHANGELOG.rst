@@ -2,6 +2,10 @@
 Changelog for package mbf_mesh_nav
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Remove MeshPlannerExecution, MeshControllerExecution and MeshRecoveryExecution, including their headers. They were not used, as the functions of MeshNavigationServer creating them did not override the ones of Move Base Flex. No change in behavior
+
 3.1.1 (2026-12-29)
 ------------------
 
